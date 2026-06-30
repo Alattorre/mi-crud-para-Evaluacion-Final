@@ -2,16 +2,24 @@ import React from 'react';
 
 function Item({ item, deleteItem, editItem }) {
   return (
-    <li>
-      {item.value}
+    <li className="item">
+      <span>{item.value}</span>
 
-      <button onClick={() => editItem(item)}>
+      <div className="botones">
+      <button
+        className="btn-editar"
+        onClick={() => editItem(item)}
+      >
         Editar
       </button>
 
-      <button onClick={() => deleteItem(item.id)}>
+      <button
+        className="btn-eliminar"
+        onClick={() => deleteItem(item.id)}
+      >
         Eliminar
       </button>
+    </div>
     </li>
   );
 }

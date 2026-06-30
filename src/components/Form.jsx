@@ -21,13 +21,14 @@ function Form({ addOrUpdateItem, itemToEdit }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="formulario" onSubmit={handleSubmit}>
       <input
+        className="input-texto"
         type="text"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
       />
-      <button type="submit">
+      <button className="btn-agregar" type="submit">
         {itemToEdit ? 'Actualizar' : 'Agregar'}
       </button>
     </form>

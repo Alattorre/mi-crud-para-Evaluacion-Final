@@ -44,7 +44,7 @@ function App() {
 
   return (
     <div className="App">
-      <h1>CRUD con LocalStorage</h1>
+      <h1 className="titulo">CRUD con LocalStorage</h1>
 
       <Form
         addOrUpdateItem={addOrUpdateItem}
@@ -58,6 +58,7 @@ function App() {
       />
     </div>
   );
+  
 }
 
 export default App;
