@@ -99,3 +99,11 @@ body {
 .btn-eliminar:hover {
   background-color: #c82333;
 }
+
+.contador {
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
