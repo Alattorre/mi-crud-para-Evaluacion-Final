@@ -18,6 +18,13 @@ function App() {
     localStorage.setItem('items', JSON.stringify(items));
   }, [items]);
 
+  //Buscador
+  const [search, setSearch] = useState("");
+
+  const filteredItems = items.filter((item) =>
+    item.value.toLowerCase().includes(search.toLowerCase())
+  );
+
   // Crear o actualizar item
   const addOrUpdateItem = (value) => {
     if (itemToEdit) {
@@ -28,7 +35,7 @@ function App() {
       );
       setItemToEdit(null);
     } else {
-      setItems([...items, { id: Date.now(), value }]);
+      setItems([...items, { id: Date.now(), value, completed: false }]);
     }
   };
 
@@ -43,9 +50,31 @@ function App() {
     }
   };
 
+  //Funcion de completar
+  const toggleCompleted = (id) => {
+    setItems(
+      items.map((item) =>
+        item.id === id
+          ? { ...item, completed: !item.completed }
+          : item
+      )
+    );
+  };
+
   // Editar item
   const editItem = (item) => {
     setItemToEdit(item);
+  };
+
+  // Borrar todos
+  const deleteAll = () => {
+    const confirmar = window.confirm(
+      "¿Está seguro de eliminar todos los elementos?"
+    );
+
+    if (confirmar) {
+      setItems([]);
+    }
   };
 
   return (
@@ -61,10 +90,26 @@ function App() {
         Total: {items.length}
       </p>
 
+      <input
+        className="input-texto"
+        type="text"
+        placeholder="Buscar..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <button
+        className="btn-borrar-todo"
+        onClick={deleteAll}
+      >
+        Borrar todos
+      </button>
+
       <List
-        items={items}
+        items={filteredItems}
         deleteItem={deleteItem}
         editItem={editItem}
+        toggleCompleted={toggleCompleted}
       />
     </div>
   );
